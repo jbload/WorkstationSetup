@@ -9,6 +9,7 @@ typeset -A INSTALLERS
 INSTALLERS=(
   # Core installations
   essentials                  install_essentials
+  mac_settings                install_mac_settings
 
   # Editors
   editors_sublime             install_editors_sublime
@@ -113,6 +114,37 @@ install_essentials() {
     tmux \
     vim \
     yq
+}
+
+install_mac_settings() {
+  apply_finder_settings
+  apply_dock_settings
+  apply_screenshot_settings
+
+  killall Finder Dock SystemUIServer
+}
+
+apply_finder_settings() {
+  defaults write com.apple.finder AppleShowAllFiles -bool true
+  defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+  defaults write com.apple.finder ShowPathbar -bool true
+  defaults write com.apple.finder ShowStatusBar -bool true
+  defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
+}
+
+apply_dock_settings() {
+  defaults write com.apple.dock autohide -bool true
+  defaults write com.apple.dock tilesize -int 46
+  defaults write com.apple.dock show-recents -bool false
+  defaults write com.apple.dock mru-spaces -bool false
+  defaults write com.apple.dock launchanim -bool false
+  defaults write com.apple.dock minimize-to-application -bool true
+  defaults write com.apple.dock mineffect -string scale
+}
+
+apply_screenshot_settings() {
+  mkdir -p "$HOME/Pictures/Screenshots"
+  defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots"
 }
 
 install_editors_sublime() {
@@ -383,6 +415,7 @@ install_home_machine() {
   install_dev_tools_gh_stack
   install_dev_tools_jetbrains
   install_kubernetes_cli
+  install_mac_settings
   install_data_mysql_client
   install_terminals_cmux
   install_terminals_ghostty
@@ -427,6 +460,7 @@ install_work_machine() {
   install_essentials
   install_dev_tools_gh_stack
   install_dev_tools_jetbrains
+  install_mac_settings
   install_terminals_cmux
   install_terminals_ghostty
   install_terminals_iterm2
