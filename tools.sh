@@ -408,7 +408,6 @@ install_home_machine() {
   install_ai_dev_xcode_mcp
   install_ai_dev_conductor
   install_ai_dev_cursor
-  install_ai_dev_github_copilot
   install_ai_dev_opencode
   install_browsers_edge
   install_dev_stack_angular
@@ -429,7 +428,6 @@ install_home_machine() {
   install_data_mysql_client
   install_terminals_cmux
   install_terminals_ghostty
-  install_terminals_iterm2
   install_terminals_warp
 
   brew install --cask \
@@ -463,7 +461,6 @@ install_home_machine_optionals() {
 
 install_work_machine() {
   install_ai_dev_claude_code
-  install_ai_dev_github_copilot
   install_browsers_chrome
   install_editors_sublime
   install_editors_vscode
@@ -473,7 +470,6 @@ install_work_machine() {
   install_mac_settings
   install_terminals_cmux
   install_terminals_ghostty
-  install_terminals_iterm2
 
   brew install meetingbar
 }
