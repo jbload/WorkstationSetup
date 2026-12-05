@@ -122,6 +122,8 @@ install_mac_settings() {
   apply_screenshot_settings
 
   killall Finder Dock SystemUIServer
+
+  print_finder_view_reset_instructions
 }
 
 apply_finder_settings() {
@@ -130,6 +132,7 @@ apply_finder_settings() {
   defaults write com.apple.finder ShowPathbar -bool true
   defaults write com.apple.finder ShowStatusBar -bool true
   defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
+  defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 }
 
 apply_dock_settings() {
@@ -145,6 +148,13 @@ apply_dock_settings() {
 apply_screenshot_settings() {
   mkdir -p "$HOME/Pictures/Screenshots"
   defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots"
+}
+
+print_finder_view_reset_instructions() {
+  echo "Finder now defaults to list view for new folders."
+  echo "Folders you already opened keep their saved view in .DS_Store files."
+  echo "To apply list view to those folders, run this, then relaunch Finder:"
+  echo "  find ~ -name \".DS_Store\" -delete && killall Finder"
 }
 
 install_editors_sublime() {
