@@ -31,6 +31,9 @@ INSTALLERS=(
   # File transfer
   file_transfer_cyberduck     install_file_transfer_cyberduck
 
+  # File sync
+  file_sync_google_drive      install_file_sync_google_drive
+
   # Development stacks
   python_stack                install_dev_stack_python
   node_stack                  install_dev_stack_node
@@ -213,6 +216,10 @@ install_dev_tools_gh_stack() {
 
 install_file_transfer_cyberduck() {
   brew install --cask cyberduck
+}
+
+install_file_sync_google_drive() {
+  brew install --cask google-drive
 }
 
 install_dev_stack_python() {
@@ -421,6 +428,7 @@ install_home_machine() {
   install_editors_vscode
   install_editors_zed
   install_essentials
+  install_file_sync_google_drive
   install_dev_tools_gh_stack
   install_dev_tools_jetbrains
   install_kubernetes_cli
